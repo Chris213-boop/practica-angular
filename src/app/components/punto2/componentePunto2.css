@@ -1,0 +1,82 @@
+.card {
+    height: 100%;
+    /*altura*/
+    display: flex;
+    /*lo de adentro se acomoda mejor*/
+    flex-direction: column;
+    /*acomoda los elementos en columna: titulo, imagen, precio*/
+}
+
+.card img {
+    width: 100%;
+    /*ancho*/
+    height: 220px;
+    object-fit: cover;
+    /*para que todoas las imagenes queden del mismo tamaño sin deformarlas*/
+}
+
+.card-body {
+    flex: 1;
+    /*para que todas las card tengan el mismo tamaño*/
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body button {
+    margin-top: auto;
+}
+
+.mi-boton {
+    background-color: #99606E;
+    color: white;
+    border-color: #FFC5D3;
+}
+
+.card-text-precio {
+    color: #b8860b;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.card-title-titulo {
+    color: #2c2c2c;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.btn-carrito {
+    background-color: #b8860b;
+    color: white;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 22px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn-carrito:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.btn-mi-badge {
+    background-color: #C49A6C;
+    border: none;
+    color: white;
+}
+
+.badge-cantidad{
+    background-color: #FFF8F0;
+    color: #8C6542;
+    border: 1px solid #D8C3A5;
+}
+
+.mi-boton-compra {
+    background-color: #B7848C;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-weight: 500;
+}

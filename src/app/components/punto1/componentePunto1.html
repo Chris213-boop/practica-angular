@@ -1,0 +1,28 @@
+<div class="container mt-5">
+
+    <div id="carouselExampleCaptions" class="carousel slide">
+
+        <div class="carousel-inner">
+            <div class="carousel-item" *ngFor="let evento of eventos; let i=index" ; [class.active]="i === pos">
+                <img [src]="evento.img" class="d-block w-100 mi-imagen" [alt]="evento.nombre">
+                <div class="carousel-caption d-none d-md-block">
+                    <h3>{{evento.nombre}}</h3>
+                    <p>{{evento.descripcion}}</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" (click)="anteriorImagen()">
+
+            <span><i class="bi bi-caret-left fs-1"></i></span>
+
+        </button>
+
+        <button class="carousel-control-next" type="button" (click)="siguienteImagen()">
+
+            <span><i class="bi bi-caret-right fs-1"></i></span>
+
+        </button>
+
+    </div>
+</div>

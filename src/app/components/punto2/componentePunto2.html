@@ -1,0 +1,71 @@
+<div class="container">
+
+    <div class="container mt-3 text-end">
+        <button class="btn btn-carrito" data-bs-toggle="modal" data-bs-target="#staticBackdrop"><i
+                class="bi bi-cart3"></i> Ver Carrito</button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3" *ngFor="let producto of productos">
+            <div class="card mt-3" style="width: 18rem;">
+                <img [src]="producto.img" class="card-img-top" [alt]="producto.nombre">
+                <div class="card-body">
+                    <h5 class="card-title-titulo">{{producto.nombre}}</h5>
+                    <p class="card-text">{{producto.descripcion}}</p>
+                    <p class="card-text-precio"> ${{producto.precio}}</p>
+                    <button class="btn mi-boton" (click)="agregarProducto(producto)">Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Mis Productos</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item" *ngFor="let compra of arrayCarrito">
+                            <div class="card mb-3" style="max-width: 540px;">
+                                <div class="row g-0">
+                                    <div class="col-md-4">
+                                        <img [src]="compra.img" [alt]="compra.nombre" class="img-fluid rounded-start">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">{{compra.nombre}}</h5>
+                                            <p class="card-text">{{compra.descripcion}}</p>
+                                            <p class="card-text">
+                                                <small class="text-body-secondary">${{compra.precio}}</small>
+                                            </p>
+                                            <button type="button" class="btn btn-mi-badge">
+                                                Cantidad <span class="badge-cantidad">{{compra.cantidad}}</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="modal-footer d-block">
+                    <div class="d-flex justify-content-between mb-3">
+                        <p class="mb-0">Total de la compra:</p>
+                        <p class="mb-0 fw-bold">$ {{total}}</p>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="button" class="btn mi-boton-compra" data-bs-dismiss="modal">Seguir Comprando</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

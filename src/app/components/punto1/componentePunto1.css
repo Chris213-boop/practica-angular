@@ -1,0 +1,21 @@
+.mi-imagen{
+    width: 100%; /*ancho*/
+    height: 500px; /*alto*/
+    object-fit: cover; /*evita deformar la imagen*/
+}
+
+@media (min-width: 1200px){/*cuando la pantalla tenga 1200px o mas de ancho*/
+    .mi-imagen{
+        height: 800px;
+    }
+}
+
+p{
+    font-size: 20px;
+    color: #2c2c2c;
+}
+
+h3{
+    color: #FFF8F0;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}

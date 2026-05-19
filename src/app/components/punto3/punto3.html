@@ -1,0 +1,37 @@
+<div class="container my-4">
+    <h1 class="text-center mb-3">Juego de Memoria</h1>
+    <div class="text-center">
+        <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+            <label class="btn mi-boton-juego" for="btnradio1" (click)="iniciarJuego()">INICIAR</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+            <label class="btn mi-boton-juego" for="btnradio2"
+            (click)="reiniciarJuego()">REINICIAR</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+            <label class="btn mi-boton-juego" for="btnradio3" (click)="intentar()">INTENTAR</label>
+        </div>
+    </div>
+
+    <div class="text-center my-4">
+        <h3>Cantidad de intentos: {{intentos}}</h3>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3" *ngFor="let carta of tablero">
+            <div class="carta" (click)="voltearCarta(carta)">
+
+                <div >
+                    <img *ngIf="carta.volteada" [src]="carta.img" alt="Carta Frente" class="imagen-carta" />
+                </div>
+
+                <div>
+                    <img *ngIf="!carta.volteada" [src]="imgIncognita" alt="Carta Dorso" class="imagen-carta">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
